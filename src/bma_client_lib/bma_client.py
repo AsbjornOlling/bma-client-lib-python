@@ -208,8 +208,10 @@ class BmaClient:
         cap = cv2.VideoCapture(path)
         frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
         ss_frame = int((frames / 100) * percent)
-        logger.debug(f"Getting video screenshot from frame {ss_frame} out of total {frames} frames in video {path} for job {job}")
-        cap.set(cv2.CAP_PROP_POS_FRAMES, ss_frame-1)
+        logger.debug(
+            f"Getting video screenshot from frame {ss_frame} out of total {frames} frames in video {path} for job {job}"
+        )
+        cap.set(cv2.CAP_PROP_POS_FRAMES, ss_frame - 1)
         ret, frame = cap.read()
         if not ret:
             raise JobNotSupportedError(job=job)
@@ -460,8 +462,9 @@ class BmaClient:
                 logger.debug(f"Skipping exif tag {tag}")
                 continue
             # group by IDF
-            group, *key = tag.split(" ")
-            key = key[-1]
+            group, *keys = tag.split(" ")
+            # unknown tags are returned as ['Tag', '0xA460']
+            key = keys[-1] if len(keys) > 1 else keys[0]
             logger.debug(f"Group: {group} Key: {key}, type {value.field_type}, len {len(str(value))}, value {value}")
             if group not in grouped:
                 grouped[group] = {}
