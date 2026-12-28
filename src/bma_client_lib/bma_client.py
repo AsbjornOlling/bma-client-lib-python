@@ -74,7 +74,7 @@ class BmaClient:
         self.base_url = base_url
         logger.debug("Updating oauth token...")
         self._update_access_token()
-        self.uuid = client_uuid if client_uuid else uuid.uuid4()
+        self.uuid = client_uuid or uuid.uuid4()
         self.path = path
         self.skip_exif_tags = SKIP_EXIF_TAGS
         self.get_server_settings()
@@ -307,7 +307,7 @@ class BmaClient:
             files=files,
         ).raise_for_status()
         t = time.time() - start
-        logger.debug(f"Done, it took {t} seconds to upload {size} bytes, speed {round(size/t)} bytes/sec")
+        logger.debug(f"Done, it took {t} seconds to upload {size} bytes, speed {round(size / t)} bytes/sec")
         return r.json()  # type: ignore[no-any-return]
 
     ###############################################################################

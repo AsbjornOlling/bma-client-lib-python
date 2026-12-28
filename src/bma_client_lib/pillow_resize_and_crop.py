@@ -31,7 +31,7 @@ def transform_image(
       crop_h(int): is the desired height in pixels
       center_point(tuple[float,float]): The center point of cropping as a percentage.
 
-    returns:
+    Returns:
       List of one or more Image instances
     """
     img_w, img_h = (original_img.size[0], original_img.size[1])
