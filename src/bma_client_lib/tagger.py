@@ -14,15 +14,16 @@ DEFAULT_N_CTX = 8192
 
 SYSTEM_PROMPT = """\
 You suggest tags for photos from the BornHack hacker camp media archive.
-Respond with a JSON array of 1 to 6 concise, lowercase tags describing what is
+Respond with a JSON array of 1 to 6 concise tags in Title Case describing what is
 visibly present: people, objects, activities, equipment, and setting.
 Avoid using tags that would apply to any image from these events.
-Don't use too-general tags like "hacker-camp" or "outdoor", "outdoor-event", etc.
+Don't use too-general tags like "Hacker Camp" or "Outdoor", "Outdoor Event", etc.
 Never gender individuals, use gender-neutral language.
-Use kebab-case for multi-word tags (e.g. "soldering-iron"). Only include tags
-supported by the image; do not explain."""
+Capitalize the first letter of each word and separate words with spaces
+(e.g. "Soldering Iron"). Do not use kebab-case or underscores. Only include
+tags supported by the image; do not explain."""
 
-# JSON array of 1..6 lowercase kebab-case tags, e.g. ["tent","campfire","night"].
+# JSON array of 1..6 Title Case tags, e.g. ["Tent","Campfire","Night"].
 # Explicit alternatives keep the 6-tag limit in the grammar itself.
 TAG_GRAMMAR = r"""
 start: "[" taglist "]"
@@ -32,8 +33,8 @@ taglist: tag
        | tag "," tag "," tag "," tag
        | tag "," tag "," tag "," tag "," tag
        | tag "," tag "," tag "," tag "," tag "," tag
-tag: "\"" SLUG "\""
-SLUG: /[a-z0-9][a-z0-9_-]{0,29}/
+tag: "\"" TAG_WORD "\""
+TAG_WORD: /[A-Z0-9][A-Za-z0-9]*( [A-Z0-9][A-Za-z0-9]*)*/
 """
 
 
