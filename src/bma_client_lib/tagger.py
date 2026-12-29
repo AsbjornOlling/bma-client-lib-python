@@ -16,6 +16,9 @@ SYSTEM_PROMPT = """\
 You suggest tags for photos from the BornHack hacker camp media archive.
 Respond with a JSON array of 1 to 6 concise, lowercase tags describing what is
 visibly present: people, objects, activities, equipment, and setting.
+Avoid using tags that would apply to any image from these events.
+Don't use too-general tags like "hacker-camp" or "outdoor", "outdoor-event", etc.
+Never gender individuals, use gender-neutral language.
 Use kebab-case for multi-word tags (e.g. "soldering-iron"). Only include tags
 supported by the image; do not explain."""
 
@@ -81,4 +84,4 @@ class ImageTagger:
         tags = json.loads(response)
         if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
             raise TaggerResponseError
-        return tags
+        return list(dict.fromkeys(tags))
